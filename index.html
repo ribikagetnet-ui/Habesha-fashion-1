@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ሀበሻ ኦንላይን ፋሽን ቡቲክ</title>
+    <style>
+        /* አጠቃላይ ገጽታ */
+        body {
+            background-color: #f1f3f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #2c3e50;
+        }
+
+        /* 1. የላይኛው ሜኑ (Header) */
+        .navbar {
+            background: linear-gradient(135deg, #16a085, #1abc9c);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* 🔍 የፍለጋ አሞሌ (Search Bar) - በላይኛው ዌቭ ጀርባ */
+        .header-section {
+            background-color: #1abc9c;
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+            margin-bottom: -1px;
+        }
+
+        .header-section h1 {
+            margin: 0 0 15px 0;
+            font-size: 32px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header-section p {
+            margin: 0 0 30px 0;
+            color: #e8f8f5;
+        }
+
+        .search-container {
+            max-width: 550px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 30px;
+            outline: none;
+            box-sizing: border-box;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+
+        /* 3. የምድብ (Category) በተኖች */
+        .categories-container {
+            text-align: center;
+            margin: -25px 0 20px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .category-btn {
+            background-color: white;
+            border: none;
+            color: #16a085;
+            padding: 10px 22px;
+            margin: 5px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background-color: #1abc9c;
+            color: white;
+            box-shadow: 0 6px 15px rgba(26, 188, 156, 0.4);
+        }
+
+        /* 4. የምርቶች መያዣ ግሪድ */
+        .products-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 5. የእያንዳንዱ ምርት ካርድ ስታይል */
+        .product-card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+            max-width: 280px;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: left;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-info h3 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            color: #2c3e50;
+        }
+
+        .product-tag {
+            background-color: #e8f8f5;
+            color: #16a085;
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .product-price {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart-btn {
+            background-color: #16a085;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(22, 160, 133, 0.3);
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #1abc9c;
+            box-shadow: 0 6px 15px rgba(26, 188, 156, 0.4);
+        }
+
+        /* 6. የመገበያያ ቅርጫት አጠቃላይ ሳጥን */
+        .cart-section {
+            background-color: white;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .cart-section h2 {
+            color: #2c3e50;
+            border-bottom: 3px solid #1abc9c;
+            padding-bottom: 12px;
+            margin-top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .cart-item-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+
+        .cart-item-price {
+            color: #e74c3c;
+            font-size: 15px;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .qty-btn {
+            background-color: #ecf0f1;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            color: #7f8c8d;
+        }
+
+        .qty-btn:hover {
+            background-color: #dfe6e9;
+            color: #2c3e50;
+        }
+
+        .remove-btn {
+            background-color: #fff5f5;
+            color: #e74c3c;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .remove-btn:hover {
+            background-color: #fed8d8;
+        }
+
+        .total-box {
+            font-size: 22px;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 25px;
+            color: #e74c3c;
+            margin-bottom: 30px;
+            border-top: 2px solid #ecf0f1;
+            padding-top: 20px;
+        }
+
+        /* የማዘዣ ፎርም ዲዛይን */
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #2c3e50;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dcdde1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #1abc9c;
+            box-shadow: 0 0 8px rgba(26, 188, 156, 0.15);
+        }
+
+        .checkout-btn {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(230, 126, 34, 0.4);
+            transition: all 0.3s;
+        }
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(230, 126, 34, 0.5);
+        }
+
+        /* 7. ስለ ቡቲኩ እና ፉተር ክፍል */
+        .about-footer-section {
+            background-color: #1a252f;
+            color: #ecf0f1;
+            padding: 50px 20px;
+            margin-top: 70px;
+            text-align: center;
+        }
+
+        .about-container {
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+        }
+
+        .about-container h2 {
+            color: #1abc9c;
+            margin-bottom: 20px;
+            font-size: 26px;
+        }
+
+        .about-container p {
+            line-height: 1.8;
+            font-size: 16px;
+            color: #bdc3c7;
+        }
+
+        .social-links {
+            margin: 25px 0;
+        }
+
+        .social-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 8px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .social-btn.telegram { background-color: #0088cc; box-shadow: 0 4px 10px rgba(0,136,204,0.3); }
+        .social-btn.telegram:hover { background-color: #0077b3; transform: scale(1.05); }
+
+        .copyright {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-top: 25px;
+            border-top: 1px solid #34495e;
+            padding-top: 25px;
+        }
+
+        /* ዕቃ ሲፈለግ ምንም ካልተገኘ የሚመጣ መልዕክት */
+        .no-products {
+            color: #7f8c8d;
+            font-size: 18px;
+            text-align: center;
+            padding: 50px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">ሀበሻ ኦንላይን ፋሽን ቡቲክ</div>
+
+    <div class="header-section">
+        <h1>ለእናንተ የሚስማሙ ምርጥ አልባሳት</h1>
+        <p>ጥራት ያላቸውን የሀገር ባህል ልብሶች፣ ጫማዎች፣ ሱሪዎች እና ሸሚዞችን በተመጣጣኝ ዋጋ እዚህ ያግኙ!</p>
+        
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="የሚፈልጉትን ዕቃ ስም እዚህ ይጻፉ..." oninput="searchProducts()">
+        </div>
+    </div>
+
+    <div class="categories-container">
+        <button class="category-btn active" onclick="filterCategory('all', this)">ሁሉንም አሳይ</button>
+        <button class="category-btn" onclick="filterCategory('የሀገር ባህል', this)">የሀገር ባህል</button>
+        <button class="category-btn" onclick="filterCategory('ጫማ', this)">ጫማዎች</button>
+        <button class="category-btn" onclick="filterCategory('ሱሪና ሸሚዝ', this)">ሱሪና ሸሚዝ</button>
+        <button class="category-btn" onclick="filterCategory('ዘመናዊ', this)">ዘመናዊ አልባሳት</button>
+    </div>
+
+    <div class="products-grid" id="productsDisplay"></div>
+
+    <div class="cart-section">
+        <h2>የእርስዎ መገበያያ ቅርጫት 🛒 <span id="cartCount" style="font-size: 16px; color: #7f8c8d;">(0 እቃዎች)</span></h2>
+        <div id="cartItemsDisplay">
+            <p style="color: #888; text-align: center; padding: 30px 0; font-size: 16px;">ቅርጫትዎ ባዶ ነው፤ እቃዎችን ይምረጡ።</p>
+        </div>
+        <div class="total-box">
+            አጠቃላይ ድምር፡ <span id="cartTotal">0</span> ብር
+        </div>
+
+        <form onsubmit="sendOrderViaTelegram(event)">
+            <div class="form-group">
+                <label>ሙሉ ስም</label>
+                <input type="text" id="customerName" placeholder="ስምዎን ያስገቡ" required>
+            </div>
+            <div class="form-group">
+                <label>ስልክ ቁጥርዎ</label>
+                <input type="tel" id="customerPhone" placeholder="09........" required>
+            </div>
+            <button type="submit" class="checkout-btn">ትዕዛዝ አጠናቅቅ (Send to Telegram)</button>
+        </form>
+    </div>
+
+    <div class="about-footer-section">
+        <div class="about-container">
+            <h2>ስለ ቡቲካችን 🛍️</h2>
+            <p>
+                እንኳን ወደ ማዘዣ ገጻችን በደህና መጡ! እኛ ጥራታቸውን የጠበቁ ዘመናዊና ባህላዊ አልባሳትን፣ የተመረጡ ጫማዎችን፣ እንዲሁም ሱሪና ሸሚዞችን ለናንተ በተመጣጣኝ ዋጋ እናቀርባለን። የፈለጉትን እቃ መርጠው ትዕዛዝ ሲያጠናቅቁ ቀጥታ ወደ እኛ የቴሌግራም መጋቢያ ስለሚመጣ ፈጣን አገልግሎት እንሰጣለን።
+            </p>
+        </div>
+        
+        <div class="social-links">
+            <p style="margin-bottom: 20px; font-weight: bold; color: #bdc3c7; font-size: 16px;">እኛን ለማግኘት፡</p>
+            <a href="https://t.me/Ribikag" target="_blank" class="social-btn telegram">የቴሌግራም ቻናል 📢</a>
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 ሀበሻ ኦንላይን ፋሽን ቡቲክ። መብቱ በሕግ የተጠበቀ ነው።
+        </div>
+    </div>
+
+    <script>
+        // 1. ምርቶች ዝርዝር (አዲሶቹ እቃዎች ተጨምረዋል)
+        let myProducts = [
+            { id: 1, name: "በጥልፍ የተሸለመ የሀገር ባህል ልብስ", price: 6500, category: "የሀገር ባህል", image: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400" }, 
+            { id: 2, name: "ዘመናዊ የወንድ ስፖርት ጫማ", price: 2800, category: "ጫማ", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" }, 
+            { id: 3, name: "የወንድ ሸሚዞች (Premium)", price: 1200, category: "ዘመናዊ", image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=400" }, 
+            { id: 4, name: "ክላሲክ የክረምት የቆዳ ጃኬት", price: 4200, category: "ዘመናዊ", image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400" },
+            { id: 5, name: "የውጪ ሀገር አልባሳት (Premium ማርሽ)", price: 1800, category: "የሀገር ባህል", image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=400" },
+            // 🌟 አዲሶቹ እቃዎች እዚህ አሉ
+            { id: 6, name: "ዘመናዊ ጥቁር ሱሪ (Cotton)", price: 2100, category: "ሱሪና ሸሚዝ", image: "https://images.unsplash.com/photo-1624378439575-d8705ad93206?w=400" },
+            { id: 7, name: "በጥቁርና ነጭ የተሸለመ ሸሚዝ", price: 1500, category: "ሱሪና ሸሚዝ", image: "https://images.unsplash.com/photo-1619533336728-66d40026a0f7?w=400" },
+            { id: 8, name: "ጂንስ ሱሪ (Denim Blue)", price: 2300, category: "ሱሪና ሸሚዝ", image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400" }
+        ];
+
+        let myCart = [];
+        let globalTotalPrice = 0;
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        // 2. ምርቶቹን ማሳየት (የምድብ እና የፍለጋ ማጣሪያዎችን አካቶ)
+        function displayProducts() {
+            let displayArea = document.getElementById("productsDisplay");
+            let htmlContent = "";
+            let matchCount = 0;
+
+            for (let i = 0; i < myProducts.length; i++) {
+                // ሀ) የምድብ ማጣሪያ
+                if (currentFilter !== 'all' && myProducts[i].category !== currentFilter) {
+                    continue;
+                }
+
+                // ለ) የፍለጋ ማጣሪያ (በባዕድ ፊደልም ቢሆን እንዲሠራ ወደ lowercase በመቀየር)
+                let productName = myProducts[i].name.toLowerCase();
+                if (searchQuery !== '' && !productName.includes(searchQuery.toLowerCase())) {
+                    continue;
+                }
+
+                matchCount++;
+                htmlContent += `
+                    <div class="product-card">
+                        <img src="${myProducts[i].image}" alt="${myProducts[i].name}">
+                        <div class="product-info">
+                            <div>
+                                <span class="product-tag">${myProducts[i].category}</span>
+                                <h3>${myProducts[i].name}</h3>
+                            </div>
+                            <div>
+                                <div class="product-price">${myProducts[i].price.toLocaleString()} ብር</div>
+                                <button class="add-to-cart-btn" onclick="addToCart(${myProducts[i].id})">ወደ ቅርጫት ጨምር</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // ዕቃው ካልተገኘ የሚመጣ መልዕክት
+            if (matchCount === 0) {
+                htmlContent = `<div class="no-products">😔 ይቅርታ፣ የፈለጉት ዕቃ አልተገኘም!</div>`;
+            }
+
+            displayArea.innerHTML = htmlContent;
+        }
+
+        // የፍለጋ ፈንክሽን
+        function searchProducts() {
+            searchQuery = document.getElementById("searchInput").value;
+            displayProducts();
+        }
+
+        function filterCategory(category, element) {
+            currentFilter = category;
+            let buttons = document.getElementsByClassName("category-btn");
+            for(let btn of buttons) {
+                btn.classList.remove("active");
+            }
+            element.classList.add("active");
+            displayProducts();
+        }
+
+        // 3. የቅርጫት ሲስተም
+        function addToCart(productId) {
+            let selectedProduct = myProducts.find(p => p.id === productId);
+            let existingItem = myCart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                myCart.push({
+                    id: selectedProduct.id,
+                    name: selectedProduct.name,
+                    price: selectedProduct.price,
+                    quantity: 1
+                });
+            }
+            updateCartDisplay();
+        }
+
+        function changeQuantity(productId, amount) {
+            let item = myCart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += amount;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                    return;
+                }
+            }
+            updateCartDisplay();
+        }
+
+        function removeFromCart(productId) {
+            myCart = myCart.filter(item => item.id !== productId);
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            let cartArea = document.getElementById("cartItemsDisplay");
+            let totalArea = document.getElementById("cartTotal");
+            let countArea = document.getElementById("cartCount");
+            
+            if (myCart.length === 0) {
+                cartArea.innerHTML = `<p style="color: #888; text-align: center; padding: 30px 0; font-size: 16px;">ቅርጫትዎ ባዶ ነው፤ እቃዎችን ይምረጡ።</p>`;
+                totalArea.innerText = "0";
+                countArea.innerText = "(0 እቃዎች)";
+                globalTotalPrice = 0;
+                return;
+            }
+
+            let cartHtml = "";
+            globalTotalPrice = 0;
+            let totalItemsCount = 0;
+
+            for (let i = 0; i < myCart.length; i++) {
+                let itemTotal = myCart[i].price * myCart[i].quantity;
+                globalTotalPrice += itemTotal;
+                totalItemsCount += myCart[i].quantity;
+
+                cartHtml += `
+                    <div class="cart-item">
+                        <div class="cart-item-details">
+                            <span class="cart-item-name">${myCart[i].name}</span>
+                            <span class="cart-item-price">${myCart[i].price.toLocaleString()} ብር x ${myCart[i].quantity}</span>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="changeQuantity(${myCart[i].id}, -1)">-</button>
+                            <span>${myCart[i].quantity}</span>
+                            <button class="qty-btn" onclick="changeQuantity(${myCart[i].id}, 1)">+</button>
+                            <button class="remove-btn" onclick="removeFromCart(${myCart[i].id})">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            cartArea.innerHTML = cartHtml;
+            totalArea.innerText = globalTotalPrice.toLocaleString();
+            countArea.innerText = `(${totalItemsCount} እቃዎች)`;
+        }
+
+        // 4. ወደ ቴሌግራም መላኪያ
+        function sendOrderViaTelegram(event) {
+            event.preventDefault(); 
+
+            if (myCart.length === 0) {
+                alert("እባክዎ መጀመሪያ እቃ ወደ ቅርጫት ይጨምሩ!");
+                return;
+            }
+
+            let myTelegramUsername = "Ribikag"; 
+
+            let customerName = document.getElementById("customerName").value;
+            let customerPhone = document.getElementById("customerPhone").value;
+
+            let itemsText = "";
+            for (let i = 0; i < myCart.length; i++) {
+                itemsText += `• ${myCart[i].name} — (ብዛት: ${myCart[i].quantity} | ዋጋ: ${myCart[i].price * myCart[i].quantity} ብር)\n`;
+            }
+
+            let telegramMessage = `🛍️ አዲስ የሱቅ ትዕዛዝ ደርሷል 🛍️\n\n` +
+                                 `👤 ደንበኛ፦ ${customerName}\n` +
+                                 `📞 ስልክ ቁጥር፦ ${customerPhone}\n\n` +
+                                 `🛒 የታዘዙ ዕቃዎች፦\n${itemsText}\n` +
+                                 `💰 አጠቃላይ ድምር፦ ${globalTotalPrice.toLocaleString()} ብር`;
+
+            let secureUrl = `https://t.me/${myTelegramUsername}?text=${encodeURIComponent(telegramMessage)}`;
+            window.location.href = secureUrl;
+        }
+
+        displayProducts();
+    </script>
+</body>
+</html>
